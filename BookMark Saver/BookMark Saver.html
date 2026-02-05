@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMark Saver</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    background-color: #f0f9f4;
+    color: #333;
+}
+.app-container{
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+h1{
+    color: #2ecc71;
+    margin-bottom: 20px;
+}
+.input-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+input{
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+button{
+    padding: 10px;
+    background-color: #2ecc71;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover{
+    background-color: #2ecc71;
+}
+#bookmark-list{
+    list-style: none;
+    padding: 0;
+}
+#bookmark-list li{
+    background-color: #f9f9f9;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#bookmark-list a{
+    color: #2ecc71;
+    text-decoration: none;
+}
+#bookmark-list button{
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#bookmark-list button:hover{
+    background-color: #e0392b;
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>Bookmark Saver</h1>
+        <div class="input-container">
+            <input type="text" name="" id="bookmark-name" placeholder="Bookmark Name">
+            <input type="url" name="" id="bookmark-url" placeholder="Bookmark URL">
+            <button id="add-bookmark">Add Bookmark</button>
+        </div>
+        <ul id="bookmark-list">
+            
+        </ul>
+    </div>
+    <script>
+        const addBookmarkBtn = document.getElementById("add-bookmark");
+const bookmarkList = document.getElementById("bookmark-list");
+const bookmarkNameInput = document.getElementById("bookmark-name");
+const bookmarkUrlInput = document.getElementById("bookmark-url");
+
+document.addEventListener("DOMContentLoaded", loadBookmarks)
+addBookmarkBtn.addEventListener("click", function () {
+    const name = bookmarkNameInput.value.trim()
+    const url = bookmarkUrlInput.value.trim()
+
+    if(!name||!url){
+        alert("Please enter both name and URL.");
+        return;
+    }else{
+        if(!url.startsWith("http://") && !url.startsWith("https://")){
+            alert("Please enter a valid URL starting with http:// or https://");
+            return;
+        }
+        addBookmark(name,url);
+        saveBookmark(name,url);
+        bookmarkNameInput.Value = "";
+        bookmarkUrlInput.Value = "";
+    }
+});
+
+function addBookmark(name,url){
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = name;
+    link.target = "_blank"
+    const removeBtn = document.createElement("button")
+    removeBtn.textContent = "Remove"
+    removeBtn.addEventListener("click",function () {
+        bookmarkList.removeChild(li)
+        removeBookmarkFromStorage(name,url)
+    });
+
+    li.appendChild(link);
+    li.appendChild(removeBtn);
+    bookmarkList.appendChild(li);
+}
+
+function getBookmarkFromStorage(){
+    const bookmarks = localStorage.getItem("bookmarks")
+    return bookmarks ? JSON.parse(bookmarks) : []
+}
+function saveBookmark(name,url){
+    const bookmarks = getBookmarkFromStorage()
+    bookmarks.push({name,url})
+    localStorage.setItem("bookmarks",JSON.stringify(bookmarks))
+}
+function loadBookmarks(){
+    const bookmarks = getBookmarkFromStorage()
+    bookmarks.forEach((bookmark) => addBookmark(bookmark.name,bookmark.url))
+}
+function removeBookmarkFromStorage(name,url){
+    let bookmarks = getBookmarkFromStorage();
+    bookmarks = bookmarks.filter((bookmark) => bookmark.name !== name || bookmark.url !== url);
+    localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+}
+    </script>
+</body>
+</html>

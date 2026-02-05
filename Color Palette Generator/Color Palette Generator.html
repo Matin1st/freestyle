@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Generator</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/FaIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+U6swU2Im1vVX@SVk9ABhg==" crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+body{
+    background:linear-gradient(135deg, #83A8df,#c3cfe2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.container{
+    background-color: #fff;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+h1{
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+h1::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 3px;
+    background-color: #667eea;
+    border-radius: 2px;
+}
+#generate-btn{
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+#generate-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(102, 126, 234, 0.3);
+}
+#generate-btn:active{
+    transform: translateY(0);
+}
+.palette-container{
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+}
+.color-box{
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+.color-box:hover{
+    transform: translateY(-5px);
+}
+.color{
+    height: 120px;
+    cursor: pointer;
+}
+.color-info{
+    background-color: #fff;
+    padding: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.hex-value{
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.copy-btn{
+    cursor: pointer;
+    color: #64748b;
+    transition: color 0.2s;
+}
+.copy-btn:hover{
+    color: #667eea;
+}
+@media (max-width: 768px) {
+    .palette-container{
+        grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Color Palette Generator</h1>
+        <button id="generate-btn">
+            <i class="fas fa-sync-alt"></i>
+            Generate Palette
+        </button>
+        <div class="palette-container">
+            <div class="color-box">
+                <div class="color" style="background-color: #e1f5fe;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#E1F5FE</span>
+                    <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+                </div>
+            </div><div class="color-box">
+                <div class="color" style="background-color: #b3e5fc;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#B3E5FC</span>
+                    <i class="far fa-copy copy-btn" title="Copy to clipboard">dfs</i>
+                </div>
+            </div><div class="color-box">
+                <div class="color" style="background-color: #81D4FA;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#81D4FA</span>
+                    <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+                </div>
+            </div><div class="color-box">
+                <div class="color" style="background-color: #4FC3F7;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#4FC3F7</span>
+                    <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+                </div>
+            </div><div class="color-box">
+                <div class="color" style="background-color: #29B6F6;"></div>
+                <div class="color-info">
+                    <span class="hex-value">#29B6F6</span>
+                    <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const generateBtn = document.getElementById("generate-btn");
+const paletteContainer = document.querySelector(".palette-container");
+
+generateBtn.addEventListener("click", generatePalette)
+paletteContainer.addEventListener("click", (e) =>{
+    if(e.target.classList.contains("copy-btn")){
+        const hexValue = e.target.previousElementSibling.textContent;
+        navigator.clipboard.writeText(hexValue).then(() => showCopySuccess(e.target)).catch((err) => alert(err));
+    }else if(e.target.classList.contains("color")){
+        const hexValue = e.target.nextElementSibling.querySelector(".hex-value").textContent;
+        navigator.clipboard.writeText(hexValue).then(() => showCopySuccess(e.target.nextElementSibling.querySelector(".copy-btn"))).catch((err) => alert(err));
+    }
+
+})
+function showCopySuccess(element){
+    element.classList.remove("far","fa-copy");
+    element.classList.add("far","fa-check");
+
+    element.style.color = "#48bb78";
+    setTimeout(()=> {
+        element.classList.remove("far","fa-check");
+        element.classList.add("far","fa-copy");
+        element.style.color = "";
+    },1500)
+}
+function generatePalette(){
+    const colors = []
+
+    for(let i = 0;i<5;i++){
+        colors.push(generateRandomColor())
+    }
+
+    updatePaletteDisplay(colors)
+}
+
+function generateRandomColor(){
+    const letters = "0123456789ABCDEF"
+    let color = "#"
+    for(let i=0;i<6;i++){
+        color+=letters[Math.floor(Math.random() *16)]
+    }
+    return color
+}
+
+function updatePaletteDisplay(colors){
+    const colorboxes = document.querySelectorAll(".color-box")
+    colorboxes.forEach((box,index) => {
+        const color = colors[index]
+        const colorDiv = box.querySelector(".color")
+        const hexValue = box.querySelector(".hex-value")
+
+        colorDiv.style.backgroundColor = color;
+        hexValue.textContent = color;
+    });
+}
+
+generatePalette();
+    </script>
+</body>
+</html>
